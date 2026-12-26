@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090d16" />
+  <link rel="manifest" href="manifest.json" />
+  <title>DzairImmo — داري Pro | المنصة العقارية الجزائرية</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-2: #192234;
+      --text: #f8fafc;
+      --muted: #9aa8be;
+      --gold: #d4af37;
+      --emerald: #10b981;
+      --border: rgba(148, 163, 184, 0.18);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #162238 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 92px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(9, 13, 22, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo-box {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--emerald), #047857);
+      display: grid; place-items: center; font-weight: 900; color: #042f2e;
+    }
+    .brand h1 { margin: 0; font-size: 1.1rem; }
+    .brand p { margin: 0; font-size: 0.78rem; color: var(--muted); }
+    .pill {
+      padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+      background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35);
+      white-space: nowrap;
+    }
+    .hero {
+      margin: 16px 0; border-radius: 22px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--surface);
+      display: grid; grid-template-columns: 1.25fr 1fr;
+    }
+    .hero-img { width: 100%; height: 240px; object-fit: cover; display: block; }
+    .hero-body { padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .hero-body h2 { margin: 8px 0 6px; font-size: 1.22rem; }
+    .hero-body p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .tag {
+      font-size: 0.74rem; padding: 4px 9px; border-radius: 8px;
+      background: var(--surface-2); border: 1px solid var(--border); color: #cbd5e1;
+    }
+    .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px; }
+    .tab-btn {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 6px; font-weight: 700; font-size: 0.8rem; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--emerald); color: #052e16; border-color: var(--emerald); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+    .prop-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+    .prop-cover { width: 100%; height: 190px; object-fit: cover; display: block; background: var(--surface-2); }
+    .prop-body { padding: 14px; flex: 1; display: flex; flex-direction: column; }
+    .prop-head { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+    .prop-title { margin: 0; font-size: 1rem; }
+    .price { color: #34d399; font-weight: 800; font-size: 1.05rem; margin: 6px 0; }
+    .meta { color: var(--muted); font-size: 0.83rem; }
+    .attach-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip {
+      font-size: 0.74rem; padding: 4px 8px; border-radius: 8px;
+      background: var(--surface-2); border: 1px solid var(--border); color: #e2e8f0;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-top: 12px; }
+    .btn {
+      background: var(--emerald); color: #052e16; border: none; border-radius: 10px;
+      padding: 9px 12px; font-weight: 800; font-size: 0.82rem; cursor: pointer;
+    }
+    .btn.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn.gold { background: linear-gradient(135deg, #facc15, var(--gold)); color: #1c1917; }
+    .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%; background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.9rem;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .kpi small { color: var(--muted); display: block; }
+    .kpi strong { color: #6ee7b7; font-size: 1.05rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 9px 7px; text-align: right; }
+    .modal {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 720px; max-height: 88vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 18px;
+    }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 12px 0; }
+    .gallery img { width: 100%; height: 150px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
+    .notice {
+      background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a; border-radius: 14px; padding: 11px 14px; font-size: 0.83rem; margin-bottom: 14px;
+    }
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; }
+      .tabs { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand">
+        <div class="logo-box">DI</div>
+        <div>
+          <h1 id="headerBrand">DzairImmo — داري Pro</h1>
+          <p id="headerSub">وضع محلي نشط • جاهز للربط السحابي</p>
+        </div>
+      </div>
+      <span class="pill" id="countPill">0 عقار</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <img id="heroCanvasImg" class="hero-img" alt="واجهة معمارية لعقارات الجزائر" />
+      <div class="hero-body">
+        <div>
+          <span class="pill" id="heroAgencyPill">إصدار احترافي</span>
+          <h2>عقارات الجزائر بمعرض بصري ومرفقات كاملة</h2>
+          <p id="heroBio">تصفح العقارات، أرفق صوراً ووثائق PDF لكل إعلان، قارن العروض، واحسب التكلفة مع فصل واضح بين التقدير والتحقق الموثّق.</p>
+          <div class="hero-tags">
+            <span class="tag">معرض معماري</span>
+            <span class="tag">مرفقات PDF وصور</span>
+            <span class="tag">مقارنة 3 عقارات</span>
+            <span class="tag">IndexedDB + Supabase Ready</span>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn" onclick="switchTab('add')">+ نشر إعلان بمرفقات</button>
+          <button class="btn secondary" onclick="switchTab('creator')">هوية المنشئ والمكتب</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="notice">
+      <strong>تنبيه شفافية:</strong> التقييمات والرسوم والأقساط تقديرية غير ملزمة، والملفات المرفقة تُحفظ محلياً حتى تفعيل الربط السحابي. التحقق القانوني النهائي يتم عبر العقود الرسمية والموثق.
+    </div>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="explore">السوق العقاري</button>
+      <button class="tab-btn" data-tab="add">نشر إعلان</button>
+      <button class="tab-btn" data-tab="compare">المقارنة والمفضلة</button>
+      <button class="tab-btn" data-tab="calc">محاكي التكلفة</button>
+      <button class="tab-btn" data-tab="creator">المنشئ والهوية</button>
+    </nav>
+
+    <section id="explore" class="panel active">
+      <div class="card">
+        <div class="filters">
+          <div>
+            <label for="fWilaya">الولاية</label>
+            <select id="fWilaya">
+              <option value="">كل الولايات</option>
+              <option value="الجزائر">الجزائر</option>
+              <option value="وهران">وهران</option>
+              <option value="قسنطينة">قسنطينة</option>
+              <option value="سطيف">سطيف</option>
+              <option value="بليدة">البليدة</option>
+            </select>
+          </div>
+          <div>
+            <label for="fType">النوع</label>
+            <select id="fType">
+              <option value="">الكل</option>
+              <option value="شقة">شقة</option>
+              <option value="فيلا">فيلا</option>
+              <option value="قطعة أرض">قطعة أرض</option>
+              <option value="محل تجاري">محل تجاري</option>
+            </select>
+          </div>
+          <div>
+            <label for="fDeal">الصيغة</label>
+            <select id="fDeal">
+              <option value="">بيع وكراء</option>
+              <option value="بيع">بيع</option>
+              <option value="كراء">كراء</option>
+            </select>
+          </div>
+          <div>
+            <label for="fSearch">بحث سريع</label>
+            <input id="fSearch" placeholder="الحي، الوثيقة، المزايا..." />
+          </div>
+        </div>
+      </div>
+      <div class="grid" id="listingsGrid"></div>
+    </section>
+
+    <section id="add" class="panel">
+      <div class="card">
+        <h2 style="margin-top:0">نشر إعلان عقاري مع صور ومرفقات</h2>
+        <form id="addForm">
+          <div class="filters">
+            <div><label>عنوان العقار</label><input id="pTitle" required placeholder="شقة F4 بإطلالة — حيدرة" /></div>
+            <div><label>الولاية</label><select id="pWilaya"><option>الجزائر</option><option>وهران</option><option>قسنطينة</option><option>سطيف</option><option>بليدة</option></select></div>
+            <div><label>البلدية / الحي</label><input id="pCommune" required placeholder="الدرارية" /></div>
+            <div><label>النوع</label><select id="pType"><option>شقة</option><option>فيلا</option><option>قطعة أرض</option><option>محل تجاري</option></select></div>
+            <div><label>الصيغة</label><select id="pDeal"><option>بيع</option><option>كراء</option></select></div>
+            <div><label>المساحة (م²)</label><input id="pArea" type="number" value="120" required /></div>
+            <div><label>السعر (دج)</label><input id="pPrice" type="number" value="21000000" required /></div>
+            <div><label>الوثيقة المصرح بها</label><select id="pDoc"><option>عقد ملكية ودفتر عقاري</option><option>بيع على التصاميم VSP</option><option>عقد عرفي / قيد التحقق</option></select></div>
+            <div><label>هاتف المعلن</label><input id="pPhone" placeholder="0550000000" /></div>
+          </div>
+          <div class="filters" style="margin-top:10px">
+            <div><label>صور العقار (متعددة)</label><input id="pPhotos" type="file" accept="image/*" multiple /></div>
+            <div><label>مرفقات الوثائق / المخططات (PDF أو صور)</label><input id="pDocs" type="file" accept=".pdf,image/*" multiple /></div>
+          </div>
+          <div style="margin-top:10px"><label>وصف تفصيلي</label><textarea id="pNotes" rows="3" placeholder="الطابق، المصعد، التدفئة المركزية، القرب من المرافق..."></textarea></div>
+          <div class="actions"><button class="btn" type="submit">حفظ ونشر الإعلان</button></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="compare" class="panel">
+      <div class="card">
+        <h2 style="margin-top:0">مقارنة العقارات (حتى 3)</h2>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>العقار</th><th>الموقع</th><th>النوع</th><th>المساحة</th><th>السعر</th><th>الوثيقة</th><th>إجراء</th></tr></thead>
+            <tbody id="compareBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h2 style="margin-top:0">المفضلة</h2>
+        <div class="grid" id="favGrid"></div>
+      </div>
+    </section>
+
+    <section id="calc" class="panel">
+      <div class="card">
+        <h2 style="margin-top:0">محاكي التكلفة التقديرية والأقساط</h2>
+        <div class="filters">
+          <div><label>السعر (دج)</label><input id="cPrice" type="number" value="18000000" /></div>
+          <div><label>الرسوم والأتعاب (%)</label><input id="cFee" type="number" step="0.5" value="6" /></div>
+          <div><label>الدفعة الأولى (%)</label><input id="cDown" type="number" value="30" /></div>
+          <div><label>المدة (سنوات)</label><input id="cYears" type="number" value="10" /></div>
+        </div>
+        <div class="actions"><button class="btn" id="calcBtn" type="button">احسب الآن</button></div>
+        <div class="kpi-grid" id="calcOut"></div>
+      </div>
+    </section>
+
+    <section id="creator" class="panel">
+      <div class="card">
+        <h2 style="margin-top:0">معلومات المنشئ والمكتب العقاري</h2>
+        <form id="creatorForm">
+          <div class="filters">
+            <div><label>اسم المنشئ / المكتب</label><input id="crName" placeholder="مثال: مكتب داري للاستشارات" /></div>
+            <div><label>الصفة المهنية</label><input id="crRole" placeholder="مطور / مستشار عقاري" /></div>
+            <div><label>المقر / الولاية</label><input id="crCity" placeholder="الجزائر العاصمة" /></div>
+            <div><label>رقم اعتماد أو تواصل مهني</label><input id="crContact" placeholder="contact@dzairimmo.dz" /></div>
+            <div><label>شعار أو مرفق هوية (صورة/PDF)</label><input id="crBadgeFile" type="file" accept="image/*,.pdf" /></div>
+          </div>
+          <div style="margin-top:10px"><label>نبذة تعريفية</label><textarea id="crBio" rows="2"></textarea></div>
+          <div class="actions">
+            <button class="btn gold" type="submit">حفظ الهوية</button>
+            <button class="btn secondary" type="button" id="exportBtn">تصدير نسخة JSON</button>
+            <label class="btn secondary" style="margin:0;cursor:pointer">استيراد JSON <input id="importInput" type="file" accept="application/json" hidden /></label>
+          </div>
+        </form>
+        <div id="creatorPreview" style="margin-top:14px"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="detailModal" onclick="if(event.target===this)closeModal()">
+    <div class="modal-box" id="modalContent"></div>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    const DB_NAME = "DzairImmoProDB", STORE = "app_state", KEY = "main";
+    const cfg = window.DZAIRIMMO_CONFIG || {};
+    const cloudEnabled = Boolean(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY);
+
+    const seed = {
+      creator: {
+        name: "DzairImmo — داري Pro",
+        role: "منصة عقارية جزائرية",
+        city: "الجزائر",
+        contact: "إدارة المنصة",
+        bio: "عرض عقاري منظم مع معرض صور، مرفقات وثائق، ومقارنة شفافة.",
+        badge: null
+      },
+      favorites: [1],
+      compare: [1, 2],
+      properties: [
+        { id: 1, title: "إقامة الياسمين — شقة F4", wilaya: "الجزائر", commune: "حيدرة", type: "شقة", deal: "بيع", area: 128, price: 24500000, doc: "عقد ملكية ودفتر عقاري", phone: "0550112233", notes: "مصعدان، موقف سيارات تحت أرضي، إطلالة مفتوحة.", photos: [], attachments: [{ name: "مخطط-F4-تقديري.pdf", type: "application/pdf", dataUrl: "" }] },
+        { id: 2, title: "فيلا الأفق الحديثة", wilaya: "وهران", commune: "بئر الجير", type: "فيلا", deal: "بيع", area: 280, price: 49000000, doc: "عقد ملكية ودفتر عقاري", phone: "0660223344", notes: "فناء واسع، تشطيب عصري، حي هادئ.", photos: [], attachments: [{ name: "دفتر-البيانات-التمهيدي.pdf", type: "application/pdf", dataUrl: "" }] },
+        { id: 3, title: "شقة F3 للكراء", wilaya: "قسنطينة", commune: "علي منجلي", type: "شقة", deal: "كراء", area: 92, price: 58000, doc: "عقد ملكية ودفتر عقاري", phone: "0770334455", notes: "مجهزة، قريبة من المواصلات والمدارس.", photos: [], attachments: [] },
+        { id: 4, title: "قطعة أرض تجارية", wilaya: "سطيف", commune: "العلمة", type: "قطعة أرض", deal: "بيع", area: 340, price: 22000000, doc: "بيع على التصاميم VSP", phone: "0550445566", notes: "واجهة مزدوجة على محور نشط.", photos: [], attachments: [] }
+      ]
+    };
+
+    let state = structuredClone(seed);
+    const revealedPhones = {};
+
+    function openDB() {
+      return new Promise((res, rej) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => req.result.createObjectStore(STORE);
+        req.onsuccess = () => res(req.result);
+        req.onerror = () => rej(req.error);
+      });
+    }
+    async function loadDB() {
+      try {
+        const db = await openDB();
+        const tx = db.transaction(STORE, "readonly");
+        const val = await new Promise(r => { const q = tx.objectStore(STORE).get(KEY); q.onsuccess = () => r(q.result); q.onerror = () => r(null); });
+        if (val) state = { ...structuredClone(seed), ...val, creator: { ...seed.creator, ...(val.creator || {}) } };
+      } catch {}
+    }
+    async function saveDB() {
+      try {
+        const db = await openDB();
+        const tx = db.transaction(STORE, "readwrite");
+        tx.objectStore(STORE).put(state, KEY);
+      } catch {}
+    }
+
+    function renderArchCanvas(w, h, title, subtitle, accent = "#10b981") {
+      const c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      const ctx = c.getContext("2d");
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, "#0f172a"); g.addColorStop(1, "#1e293b");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = accent; ctx.globalAlpha = 0.16;
+      ctx.fillRect(w * 0.56, h * 0.2, w * 0.34, h * 0.68);
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.lineWidth = 2;
+      ctx.strokeRect(w * 0.58, h * 0.24, w * 0.3, h * 0.6);
+      for (let r = 0; r < 4; r++) for (let col = 0; col < 3; col++) {
+        ctx.fillStyle = (r + col) % 2 === 0 ? "rgba(253,224,71,0.55)" : "rgba(148,163,184,0.25)";
+        ctx.fillRect(w * 0.61 + col * (w * 0.085), h * 0.29 + r * (h * 0.12), w * 0.055, h * 0.075);
+      }
+      ctx.fillStyle = "#f8fafc"; ctx.font = `bold ${Math.round(h * 0.11)}px Tahoma, sans-serif`;
+      ctx.fillText(title, 22, h * 0.45);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = `${Math.round(h * 0.068)}px Tahoma, sans-serif`;
+      ctx.fillText(subtitle, 22, h * 0.64);
+      return c.toDataURL("image/jpeg", 0.86);
+    }
+
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    const fmt = n => Number(n || 0).toLocaleString("ar-DZ") + " دج";
+
+    function switchTab(id) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === id));
+      renderAll();
+    }
+    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+    function filesToAttachments(fileList) {
+      const list = Array.from(fileList || []);
+      return Promise.all(list.map(f => new Promise(res => {
+        const reader = new FileReader();
+        reader.onload = () => res({ name: f.name, type: f.type || "file", dataUrl: reader.result });
+        reader.onerror = () => res({ name: f.name, type: f.type || "file", dataUrl: "" });
+        reader.readAsDataURL(f);
+      })));
+    }
+
+    function renderExplore() {
+      const w = document.getElementById("fWilaya").value;
+      const t = document.getElementById("fType").value;
+      const d = document.getElementById("fDeal").value;
+      const q = document.getElementById("fSearch").value.trim().toLowerCase();
+      const items = state.properties.filter(p =>
+        (!w || p.wilaya === w) && (!t || p.type === t) && (!d || p.deal === d) &&
+        (!q || `${p.title} ${p.wilaya} ${p.commune} ${p.doc} ${p.notes}`.toLowerCase().includes(q))
+      );
+      document.getElementById("countPill").textContent = `${items.length} / ${state.properties.length} عقار`;
+      document.getElementById("listingsGrid").innerHTML = items.map(p => {
+        const cover = p.photos?.[0]?.dataUrl || renderArchCanvas(640, 360, p.title, `${p.wilaya} — ${p.commune} • ${p.area} م²`);
+        const isFav = state.favorites.includes(p.id);
+        const isCmp = state.compare.includes(p.id);
+        const docCount = p.attachments?.length || 0;
+        const imgCount = p.photos?.length || 0;
+        return `
+          <article class="card prop-card">
+            <img class="prop-cover" src="${cover}" alt="${esc(p.title)}" />
+            <div class="prop-body">
+              <div class="prop-head"><h3 class="prop-title">${esc(p.title)}</h3><span class="pill">${esc(p.deal)}</span></div>
+              <div class="price">${fmt(p.price)}${p.deal === "كراء" ? " / شهر" : ""}</div>
+              <div class="meta">${esc(p.wilaya)} — ${esc(p.commune)} • ${esc(p.type)} • ${p.area} م²</div>
+              <div class="attach-strip">
+                <span class="chip">وثيقة: ${esc(p.doc)}</span>
+                <span class="chip">صور: ${imgCount || "معرض تلقائي"}</span>
+                <span class="chip">مرفقات: ${docCount}</span>
+              </div>
+              <div class="actions">
+                <button class="btn" onclick="openDetail(${p.id})">التفاصيل والمرفقات</button>
+                <button class="btn secondary" onclick="toggleFav(${p.id})">${isFav ? "في المفضلة" : "حفظ"}</button>
+                <button class="btn secondary" onclick="toggleCmp(${p.id})">${isCmp ? "مقارن" : "قارن"}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("") || `<div class="card">لا توجد نتائج مطابقة.</div>`;
+    }
+
+    window.openDetail = id => {
+      const p = state.properties.find(x => x.id === id);
+      if (!p) return;
+      const imgs = p.photos?.length
+        ? p.photos.map(ph => `<img src="${ph.dataUrl}" alt="${esc(ph.name)}" />`).join("")
+        : `<img src="${renderArchCanvas(640, 320, p.title, p.wilaya + ' — ' + p.commune)}" alt="معرض" />`;
+      const atts = (p.attachments || []).map(a => a.dataUrl
+        ? `<a class="chip" href="${a.dataUrl}" download="${esc(a.name)}">تحميل: ${esc(a.name)}</a>`
+        : `<span class="chip">مرفق: ${esc(a.name)}</span>`).join("") || `<span class="chip">لا توجد مرفقات ملفات</span>`;
+      const showPhone = Boolean(revealedPhones[id]);
+      document.getElementById("modalContent").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <h2 style="margin:0">${esc(p.title)}</h2>
+          <button class="btn secondary" onclick="closeModal()">إغلاق</button>
+        </div>
+        <div class="price">${fmt(p.price)} • ${esc(p.wilaya)} — ${esc(p.commune)} • ${p.area} م²</div>
+        <div class="gallery">${imgs}</div>
+        <p class="meta">${esc(p.notes || "")}</p>
+        <div class="attach-strip">${atts}</div>
+        <div class="actions">
+          <button class="btn" onclick="revealedPhones[${id}]=!revealedPhones[${id}];openDetail(${id})">${showPhone ? "إخفاء الرقم" : "إظهار رقم المعلن"}</button>
+        </div>
+        ${showPhone ? `<div class="notice" style="margin-top:10px">هاتف معلن غير محقق ميدانياً: <strong>${esc(p.phone || "غير متوفر")}</strong></div>` : ""}
+      `;
+      document.getElementById("detailModal").classList.add("open");
+    };
+    window.closeModal = () => document.getElementById("detailModal").classList.remove("open");
+
+    window.toggleFav = id => { state.favorites = state.favorites.includes(id) ? state.favorites.filter(x => x !== id) : [...state.favorites, id]; saveDB(); renderAll(); };
+    window.toggleCmp = id => {
+      if (state.compare.includes(id)) state.compare = state.compare.filter(x => x !== id);
+      else { if (state.compare.length >= 3) state.compare.shift(); state.compare.push(id); }
+      saveDB(); renderAll();
+    };
+
+    function renderCompare() {
+      const rows = state.properties.filter(p => state.compare.includes(p.id));
+      document.getElementById("compareBody").innerHTML = rows.map(p => `
+        <tr><td>${esc(p.title)}</td><td>${esc(p.wilaya)}</td><td>${esc(p.type)}</td><td>${p.area} م²</td><td>${fmt(p.price)}</td><td>${esc(p.doc)}</td>
+        <td><button class="btn secondary" onclick="toggleCmp(${p.id})">إزالة</button></td></tr>
+      `).join("") || `<tr><td colspan="7">اختر عقارات للمقارنة.</td></tr>`;
+      const favs = state.properties.filter(p => state.favorites.includes(p.id));
+      document.getElementById("favGrid").innerHTML = favs.map(p => `
+        <div class="card"><strong>${esc(p.title)}</strong><div class="price">${fmt(p.price)}</div><button class="btn secondary" onclick="openDetail(${p.id})">فتح</button></div>
+      `).join("") || `<div class="card">لا توجد مفضلة بعد.</div>`;
+    }
+
+    function calcCost() {
+      const price = Math.max(0, Number(document.getElementById("cPrice").value || 0));
+      const fee = price * (Number(document.getElementById("cFee").value || 0) / 100);
+      const down = price * (Number(document.getElementById("cDown").value || 0) / 100);
+      const months = Math.max(1, Number(document.getElementById("cYears").value || 1) * 12);
+      const monthly = Math.max(0, price - down) / months;
+      document.getElementById("calcOut").innerHTML = `
+        <div class="kpi"><small>الرسوم التقديرية</small><strong>${fmt(Math.round(fee))}</strong></div>
+        <div class="kpi"><small>الإجمالي التقديري</small><strong>${fmt(Math.round(price + fee))}</strong></div>
+        <div class="kpi"><small>الدفعة الأولى</small><strong>${fmt(Math.round(down))}</strong></div>
+        <div class="kpi"><small>قسط شهري تقريبي</small><strong>${fmt(Math.round(monthly))}</strong></div>
+      `;
+    }
+
+    document.getElementById("addForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const photos = await filesToAttachments(document.getElementById("pPhotos").files);
+      const attachments = await filesToAttachments(document.getElementById("pDocs").files);
+      state.properties.unshift({
+        id: Date.now(),
+        title: document.getElementById("pTitle").value.trim(),
+        wilaya: document.getElementById("pWilaya").value,
+        commune: document.getElementById("pCommune").value.trim(),
+        type: document.getElementById("pType").value,
+        deal: document.getElementById("pDeal").value,
+        area: Number(document.getElementById("pArea").value || 0),
+        price: Number(document.getElementById("pPrice").value || 0),
+        doc: document.getElementById("pDoc").value,
+        phone: document.getElementById("pPhone").value.trim(),
+        notes: document.getElementById("pNotes").value.trim(),
+        photos, attachments
+      });
+      await saveDB();
+      e.target.reset();
+      switchTab("explore");
+    });
+
+    document.getElementById("creatorForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const badgeFiles = await filesToAttachments(document.getElementById("crBadgeFile").files);
+      state.creator = {
+        name: document.getElementById("crName").value.trim() || seed.creator.name,
+        role: document.getElementById("crRole").value.trim(),
+        city: document.getElementById("crCity").value.trim(),
+        contact: document.getElementById("crContact").value.trim(),
+        bio: document.getElementById("crBio").value.trim(),
+        badge: badgeFiles[0] || state.creator.badge
+      };
+      await saveDB();
+      renderCreator();
+    });
+
+    function renderCreator() {
+      const c = state.creator;
+      document.getElementById("headerBrand").textContent = c.name;
+      document.getElementById("headerSub").textContent = cloudEnabled ? "ربط سحابي مهيأ • تخزين محلي نشط" : "وضع محلي نشط • جاهز للربط السحابي";
+      document.getElementById("heroAgencyPill").textContent = `${c.role || "منصة عقارية"} • ${c.city || "الجزائر"}`;
+      document.getElementById("heroBio").textContent = c.bio || seed.creator.bio;
+      document.getElementById("crName").value = c.name || "";
+      document.getElementById("crRole").value = c.role || "";
+      document.getElementById("crCity").value = c.city || "";
+      document.getElementById("crContact").value = c.contact || "";
+      document.getElementById("crBio").value = c.bio || "";
+      document.getElementById("creatorPreview").innerHTML = `
+        <div class="card">
+          <strong>${esc(c.name)}</strong> — <span class="meta">${esc(c.role)} • ${esc(c.city)} • ${esc(c.contact)}</span>
+          ${c.badge?.dataUrl?.startsWith("data:image") ? `<div style="margin-top:10px"><img src="${c.badge.dataUrl}" style="max-height:110px;border-radius:10px" /></div>` : ""}
+          ${c.badge?.name ? `<div class="attach-strip"><span class="chip">مرفق الهوية: ${esc(c.badge.name)}</span></div>` : ""}
+        </div>
+      `;
+    }
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "dzairimmo-pro-backup.json"; a.click();
+    });
+    document.getElementById("importInput").addEventListener("change", async e => {
+      const f = e.target.files?.[0]; if (!f) return;
+      state = { ...structuredClone(seed), ...JSON.parse(await f.text()) };
+      await saveDB(); renderAll();
+    });
+
+    ["fWilaya","fType","fDeal","fSearch"].forEach(id => document.getElementById(id).addEventListener("input", renderExplore));
+    document.getElementById("calcBtn").addEventListener("click", calcCost);
+
+    function renderAll() {
+      document.getElementById("heroCanvasImg").src = renderArchCanvas(960, 420, state.creator.name, "معرض عقاري متكامل • صور ومرفقات ومقارنة", "#d4af37");
+      renderExplore();
+      renderCompare();
+      calcCost();
+      renderCreator();
+    }
+
+    (async () => { await loadDB(); renderAll(); })();
+  </script>
+</body>
+</html>
