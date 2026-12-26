@@ -1,0 +1,8 @@
+{
+  "appId": "dz.dzairimmo.pro",
+  "appName": "داري Pro",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
